@@ -48,7 +48,8 @@ jobs:
         if: runner.os == 'macOS'
         env:
           MACOSX_DEPLOYMENT_TARGET: '15.2'
-        run: cargo test -p glint-ui --lib --locked gallery::
+        run: |
+          cargo test -p glint-ui --lib --locked gallery::
       - name: build macos app bundle
         if: runner.os == 'macOS'
         run: ./tools/macos-app.sh
