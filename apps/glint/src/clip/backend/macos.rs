@@ -23,6 +23,13 @@ pub(crate) use glint_shell::macos::clip::{Decoded, probe};
 #[derive(Clone, Copy, Default)]
 pub(crate) struct Handle(Option<NonNull<c_void>>);
 
+pub(crate) const SAVE_AS_KEY: &str = "cmd+shift+s";
+pub(crate) const COPY_KEY: &str = "cmd+c";
+pub(crate) const UPLOAD_KEY: &str = "cmd+u";
+pub(crate) const OPEN_KEY: &str = "cmd+o";
+pub(crate) const UNDO_KEY: &str = "cmd+z";
+pub(crate) const UNDO_HINT: &str = "undo (cmd+shift+z redoes)";
+
 pub(crate) fn handle(raw: RawWindowHandle) -> Option<Handle> {
     match raw {
         RawWindowHandle::AppKit(h) => Some(Handle(Some(h.ns_view))),

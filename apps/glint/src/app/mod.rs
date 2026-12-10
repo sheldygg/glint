@@ -10,19 +10,18 @@ use glint_core::log::log;
 use glint_core::naming::Subject;
 use glint_core::record::pipeline::{Outcome, Recorder};
 use glint_core::update::notes_url;
-use glint_core::wide::wide;
 use glint_media::record::Params;
 use glint_shell::identity::{front_window, identify};
 use glint_shell::instance::{self, Again};
 use glint_shell::start_menu::{self, Shortcut};
 use glint_shell::update::{self, Checked, Host, Updates};
-use glint_shell::{autostart, file_menu, window};
+use glint_shell::{autostart, file_menu, files, window};
 use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows::Win32::UI::HiDpi::{DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, SetProcessDpiAwarenessContext};
 use windows::Win32::UI::Input::KeyboardAndMouse::GetDoubleClickTime;
-use windows::Win32::UI::Shell::{NIN_BALLOONUSERCLICK, NIN_SELECT, ShellExecuteW};
+use windows::Win32::UI::Shell::{NIN_BALLOONUSERCLICK, NIN_SELECT};
 use windows::Win32::UI::WindowsAndMessaging::*;
-use windows::core::{PCWSTR, w};
+use windows::core::w;
 
 use crate::indicator::{self, Indicator};
 use crate::output::{self, Delivered};
@@ -604,18 +603,12 @@ impl App {
         }
         match &self.click {
             ClickTarget::Capture(p) => crate::gallery::open(Some(p)),
-            ClickTarget::Link(url) => shell(url, ""),
+            ClickTarget::Link(url) => {
+                let _ = files::open_url(url);
+            }
             ClickTarget::Log => glint_ui::diagnostics::open(glint_core::gallery::Maker::Glint),
             ClickTarget::Update | ClickTarget::None => {}
         }
-    }
-}
-
-fn shell(file: &str, params: &str) {
-    let f = wide(file);
-    let p = wide(params);
-    unsafe {
-        ShellExecuteW(None, w!("open"), PCWSTR(f.as_ptr()), PCWSTR(p.as_ptr()), None, SW_SHOWNORMAL);
     }
 }
 

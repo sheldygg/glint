@@ -5,7 +5,7 @@ use super::native::{Canvas, PaintColor, rgba};
 const SHADE: PaintColor = rgba(0, 0, 0, 0.6);
 const PILL: PaintColor = rgba(12, 12, 16, 0.62);
 
-pub(super) const UI_FONT: &str = if cfg!(target_os = "macos") { "Helvetica Neue" } else { "Segoe UI" };
+pub(super) use super::native::UI_FONT;
 
 #[cfg(windows)]
 mod windows;

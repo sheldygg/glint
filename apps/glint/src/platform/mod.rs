@@ -23,7 +23,7 @@ pub(crate) enum ScreenshotTarget {
 }
 
 pub(crate) trait ScreenCapture {
-    /// A frame or selector on Windows. The macOS run loop delivers its reply through a callback.
+    /// The platform’s initial result. Selection may still be in progress.
     type Started;
     type Error;
 

@@ -24,6 +24,13 @@ pub(crate) use glint_shell::drag::Image as DragImage;
 pub(crate) use windows::Win32::Foundation::HWND as Handle;
 
 
+pub(crate) const SAVE_AS_KEY: &str = "ctrl+shift+s";
+pub(crate) const COPY_KEY: &str = "ctrl+c";
+pub(crate) const UPLOAD_KEY: &str = "ctrl+u";
+pub(crate) const OPEN_KEY: &str = "ctrl+o";
+pub(crate) const UNDO_KEY: &str = "ctrl+z";
+pub(crate) const UNDO_HINT: &str = "undo (ctrl+y redoes)";
+
 pub(crate) fn handle(raw: RawWindowHandle) -> Option<Handle> {
     match raw {
         RawWindowHandle::Win32(h) => Some(Handle(h.hwnd.get() as _)),

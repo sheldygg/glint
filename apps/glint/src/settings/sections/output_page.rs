@@ -22,10 +22,16 @@ impl SettingsApp {
                 }
                 if widgets::button(ui, look, "open", Kind::Secondary, 28.0, true).clicked() {
                     let dir = output_dir(&self.cfg);
-                    let result = std::fs::create_dir_all(&dir)
+                    #[cfg(windows)]
+                    {
+                        let _ = std::fs::create_dir_all(&dir);
+                        let _ = glint_shell::files::open_path(&dir);
+                    }
+                    #[cfg(target_os = "macos")]
+                    if let Err(error) = std::fs::create_dir_all(&dir)
                         .map_err(|error| format!("{}: {error}", dir.display()))
-                        .and_then(|()| glint_shell::files::open_path(&dir));
-                    if let Err(error) = result {
+                        .and_then(|()| glint_shell::files::open_path(&dir))
+                    {
                         self.error = Some(error);
                     }
                 }

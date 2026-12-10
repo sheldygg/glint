@@ -121,7 +121,7 @@ impl Pages for SettingsApp {
     const APP: &'static str = "glint";
 
     fn pages(&self) -> &'static [Section] {
-        &SECTIONS
+        SECTIONS
     }
 
     fn name(&self, page: Section) -> &'static str {
@@ -381,7 +381,7 @@ mod tests {
             h.app.pages.cfg.upload_destination = "litterbox".into();
             h.app.pages.cfg.audio_sources =
                 [SourceKind::Desktop, SourceKind::App, SourceKind::Mic].iter().enumerate().map(|(i, &k)| AudioSource::new(k, i)).collect();
-            for section in SECTIONS {
+            for &section in SECTIONS {
                 h.app.go(section);
                 for _ in 0..40 {
                     h.frame(Vec::new(), "");
@@ -474,7 +474,7 @@ mod tests {
             tree.iter().filter(|(_, n)| n.role() == role && n.label() == Some(name)).map(|(_, n)| n.clone()).collect::<Vec<_>>()
         };
         let mut counts = Vec::new();
-        for section in SECTIONS {
+        for &section in SECTIONS {
             h.app.go(section);
             h.settle();
             let tree = std::mem::take(&mut h.tree);
@@ -907,4 +907,3 @@ mod tests {
         assert_eq!(h.app.pages.cfg, h.app.pages.saved);
     }
 }
-

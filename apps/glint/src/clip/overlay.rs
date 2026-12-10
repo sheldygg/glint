@@ -18,14 +18,10 @@ enum Item {
     Delete,
 }
 
-const fn command(windows: &'static str, macos: &'static str) -> &'static str {
-    if cfg!(target_os = "macos") { macos } else { windows }
-}
-
 const ITEMS: [(Item, &str, &str); 5] = [
-    (Item::SaveAs, "save as…", command("ctrl+shift+s", "cmd+shift+s")),
-    (Item::Copy, "copy file", command("ctrl+c", "cmd+c")),
-    (Item::Upload, "upload", command("ctrl+u", "cmd+u")),
+    (Item::SaveAs, "save as…", super::backend::SAVE_AS_KEY),
+    (Item::Copy, "copy file", super::backend::COPY_KEY),
+    (Item::Upload, "upload", super::backend::UPLOAD_KEY),
     (Item::Folder, "open folder", ""),
     (Item::Delete, "delete recording…", ""),
 ];
@@ -46,11 +42,11 @@ const KEYS: [(&[&str], &str, &str); 20] = [
     (&["0"], "/ double-click", "fit the video"),
     (&["1"], "", "video at 100 %"),
     (&["C"], "", "crop"),
-    (&[command("ctrl+z", "cmd+z")], "", command("undo (ctrl+y redoes)", "undo (cmd+shift+z redoes)")),
+    (&[super::backend::UNDO_KEY], "", super::backend::UNDO_HINT),
     (&["enter"], "", "save"),
-    (&[command("ctrl+shift+s", "cmd+shift+s")], "", "save as…"),
-    (&[command("ctrl+c", "cmd+c")], "", "copy the file"),
-    (&[command("ctrl+o", "cmd+o")], "/ drop", "open a video"),
+    (&[super::backend::SAVE_AS_KEY], "", "save as…"),
+    (&[super::backend::COPY_KEY], "", "copy the file"),
+    (&[super::backend::OPEN_KEY], "/ drop", "open a video"),
     (&["?"], "", "this sheet"),
 ];
 

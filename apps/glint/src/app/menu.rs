@@ -9,7 +9,7 @@ use glint_shell::time::local_time;
 use glint_shell::update::Host;
 use windows::Win32::Foundation::HWND;
 
-use super::{ClickTarget, State, open_settings, shell, with_app};
+use super::{ClickTarget, State, open_settings, with_app};
 use crate::platform::paths::output_dir;
 use crate::upload;
 
@@ -78,9 +78,15 @@ fn recent_action(hwnd: HWND, e: &Entry, action: usize) {
         with_app(|a| a.notify(title, &text, true, ClickTarget::None));
     };
     match (action, path, url) {
-        (OPEN, Some(p), _) => shell(&p.display().to_string(), ""),
-        (SHOW, Some(p), _) => glint_shell::explorer::reveal(p),
-        (OPEN_LINK, _, Some(u)) => shell(u, ""),
+        (OPEN, Some(path), _) => {
+            let _ = glint_shell::files::open_path(path);
+        }
+        (SHOW, Some(path), _) => {
+            let _ = glint_shell::files::reveal(path);
+        }
+        (OPEN_LINK, _, Some(url)) => {
+            let _ = glint_shell::files::open_url(url);
+        }
         (COPY_LINK, _, Some(u)) => {
             if let Err(e) = clipboard::copy_text(Some(hwnd), u) {
                 failed("glint: couldn't copy the link", e);
@@ -198,7 +204,7 @@ pub(super) fn show_menu(hwnd: HWND, keyboard: bool) {
         ID_FOLDER => {
             if let Some(dir) = with_app(|a| output_dir(&a.cfg)) {
                 let _ = std::fs::create_dir_all(&dir);
-                shell("explorer.exe", &format!("\"{}\"", dir.display()));
+                let _ = glint_shell::files::open_path(&dir);
             }
         }
         ID_SETTINGS => open_settings(),

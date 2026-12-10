@@ -176,6 +176,9 @@ impl SettingsApp {
             widgets::segmented(ui, look, &mut self.cfg.after_trim, &choices, None);
             let text = match self.cfg.after_trim {
                 AfterTrim::KeepBoth => "keep the original and the saved edit",
+                #[cfg(windows)]
+                AfterTrim::KeepTrimmed => "on editor close, move the original to the recycle bin only after a successful save",
+                #[cfg(target_os = "macos")]
                 AfterTrim::KeepTrimmed => "on editor close, move the original to the trash only after a successful save",
                 AfterTrim::Ask => "on editor close, choose whether to keep the original after a successful save",
             };

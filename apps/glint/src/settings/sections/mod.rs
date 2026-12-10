@@ -28,9 +28,7 @@ pub(super) enum Section {
     About,
 }
 
-const SECTION_COUNT: usize = if cfg!(windows) { 10 } else { 9 };
-
-pub(super) const SECTIONS: [Section; SECTION_COUNT] = [
+pub(super) const SECTIONS: &[Section] = &[
     Section::General,
     Section::Recording,
     Section::Overlays,

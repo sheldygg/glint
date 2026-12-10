@@ -1168,10 +1168,13 @@ impl ClipApp {
         let Some(dest) = actions::save_dialog(self.owner(), &suggested, if gif { "gif" } else { "mp4" }) else {
             return;
         };
+        #[cfg(target_os = "macos")]
         if dest == self.path || std::fs::canonicalize(&dest).is_ok_and(|d| std::fs::canonicalize(&self.path).is_ok_and(|p| d == p)) {
             return self.toast(Note::Info("choose a different file to keep the original".into()));
         }
-        self.export(Some(dest), Then::Nothing);
+        if dest != self.path {
+            self.export(Some(dest), Then::Nothing);
+        }
     }
 
     fn delete(&mut self, ctx: &egui::Context) {

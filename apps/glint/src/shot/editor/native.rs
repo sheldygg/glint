@@ -14,6 +14,11 @@ pub(super) use windows::Win32::Graphics::DirectWrite::IDWriteTextFormat as UiFon
 #[cfg(target_os = "macos")]
 pub(super) use glint_shell::macos::graphics::{Canvas, Image, PaintColor, Painter, Surface, UiFont, ease_out, rgba};
 
+#[cfg(windows)]
+pub(super) const UI_FONT: &str = "Segoe UI";
+#[cfg(target_os = "macos")]
+pub(super) const UI_FONT: &str = "Helvetica Neue";
+
 #[derive(Clone, Copy)]
 #[repr(u32)]
 pub(crate) enum Cursor {
