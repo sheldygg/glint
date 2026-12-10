@@ -1041,6 +1041,7 @@ impl ClipApp {
         };
         let res = thread.join().unwrap_or_else(|_| Err("the export crashed".into()));
         let Some(task) = self.task.take() else { return };
+        #[cfg(target_os = "macos")]
         let res = if task.cancel.load(Ordering::Relaxed) { Ok(false) } else { res };
         let res = match (res, &task.dest) {
             (Ok(true), Some(dest)) => match std::fs::rename(&task.out, dest) {
