@@ -325,6 +325,7 @@ impl<P: Pages> eframe::App for Frame<P> {
             }
             bar.bottom()
         };
+
         #[cfg(not(windows))]
         let top = full.top();
 
@@ -540,9 +541,10 @@ pub fn dialog(_ctx: &egui::Context, look: &Look) -> egui::Modal {
     let modal = egui::Modal::new(Id::unique("dialog")).frame(frame);
     let color = Color32::from_black_alpha(90);
     #[cfg(windows)]
-    return window::backdrop(_ctx, modal, color);
+    let modal = window::backdrop(_ctx, modal, color);
     #[cfg(not(windows))]
-    modal.backdrop_color(color)
+    let modal = modal.backdrop_color(color);
+    modal
 }
 
 #[cfg(test)]

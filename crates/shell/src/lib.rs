@@ -38,6 +38,9 @@ pub mod paste;
 pub mod start_menu;
 #[cfg(windows)]
 pub mod time;
+#[cfg(unix)]
+#[path = "time/unix.rs"]
+pub mod time;
 #[cfg(windows)]
 pub mod tray;
 #[cfg(windows)]
@@ -47,6 +50,3 @@ pub mod window;
 
 #[cfg(target_os = "macos")]
 pub mod macos;
-#[cfg(target_os = "macos")]
-#[path = "macos/time.rs"]
-pub mod time;

@@ -11,7 +11,7 @@ use glint_core::gallery::{Item, Kind};
 use glint_core::history::{self, Entry, Kind as HistoryKind};
 use glint_core::log::log;
 use glint_core::upload::{Destination, Payload};
-use glint_ui::gallery::{self, Host, Setup};
+use glint_ui::gallery::{self, Handle, Host, Setup};
 use glint_ui::gallery::{Extra, Note, Work};
 #[cfg(windows)]
 use windows::Win32::Foundation::HWND;
@@ -80,18 +80,14 @@ impl Host for Glint {
         key == CANCEL_UPLOAD
     }
 
-    fn pick(&mut self, key: u32, item: &Item, #[cfg(windows)] owner: HWND) -> Result<Option<Work>, String> {
+    fn pick(&mut self, key: u32, item: &Item, owner: Handle) -> Result<Option<Work>, String> {
         match key {
             #[cfg(target_os = "macos")]
             CANCEL_UPLOAD => {
                 crate::upload::cancel(Some(&item.path));
                 Ok(None)
             }
-            UPLOAD => upload(
-                item,
-                #[cfg(windows)]
-                owner,
-            ).map(Some).map_err(|e| format!("couldn't upload: {e}")),
+            UPLOAD => upload(item, owner).map(Some).map_err(|e| format!("couldn't upload: {e}")),
             PLAYER => {
                 gallery::open_file(&item.path);
                 Ok(None)
@@ -106,7 +102,7 @@ impl Host for Glint {
 }
 
 /// Uploads `item`, then remembers its link and copies it (as the settings say).
-fn upload(item: &Item, #[cfg(windows)] owner: HWND) -> Result<Work, String> {
+fn upload(item: &Item, owner: Handle) -> Result<Work, String> {
     let cfg = Config::load().unwrap_or_default();
     let dest = Destination::from_config(&cfg)?;
     let payload = Payload::file(&item.path)?;
@@ -114,7 +110,9 @@ fn upload(item: &Item, #[cfg(windows)] owner: HWND) -> Result<Work, String> {
     let (path, size, copy_link) = (item.path.clone(), payload.size, cfg.upload_copy_link);
     let kind = if item.kind == Kind::Shot { HistoryKind::Shot } else { HistoryKind::Recording };
     #[cfg(windows)]
-    let owner = owner.0 as isize;
+    let owner = owner.hwnd().0 as isize;
+    #[cfg(target_os = "macos")]
+    let _ = owner;
     Ok(std::thread::spawn(move || {
         let url = match crate::upload::upload(&dest, payload,
             #[cfg(target_os = "macos")]

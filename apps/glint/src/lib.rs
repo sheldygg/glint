@@ -1,25 +1,36 @@
 #[cfg(windows)]
 pub mod app;
+#[cfg(any(windows, target_os = "macos"))]
 pub mod clip;
+#[cfg(any(windows, target_os = "macos"))]
 pub mod gallery;
 #[cfg(windows)]
 mod indicator;
 #[cfg(windows)]
 mod picker;
+#[cfg(any(windows, target_os = "macos"))]
 mod menu;
+#[cfg(any(windows, target_os = "macos"))]
 mod output;
+#[cfg(any(windows, target_os = "macos"))]
 mod session;
+#[cfg(any(windows, target_os = "macos"))]
 pub mod platform;
+#[cfg(any(windows, target_os = "macos"))]
 pub mod settings;
+#[cfg(any(windows, target_os = "macos"))]
 mod shot;
+#[cfg(any(windows, target_os = "macos"))]
 mod upload;
 
 #[cfg(target_os = "macos")]
 #[path = "platform/macos/mod.rs"]
 pub mod macos;
 
+#[cfg(any(windows, target_os = "macos"))]
 mod launch;
 
+#[cfg(any(windows, target_os = "macos"))]
 pub fn run() {
     use glint_core::gallery::Maker;
     use launch::Launch;
@@ -48,4 +59,10 @@ pub fn run() {
         #[cfg(windows)]
         Launch::CaptureKeys => settings::capture_keys(),
     }
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
+pub fn run() {
+    eprintln!("glint has no runtime for this platform yet");
+    std::process::exit(1);
 }
