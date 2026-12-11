@@ -11,6 +11,8 @@ use glint_shell::time::date_time;
 
 use crate::platform::Clipboard;
 
+#[cfg(target_os = "macos")]
+pub(crate) mod staged;
 
 pub(crate) trait ScreenshotImage {
     fn encode(&self, format: ShotFormat, quality: u32) -> Result<Vec<u8>, String>;
